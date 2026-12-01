@@ -29,6 +29,7 @@ Ask Claude things like:
 | Script | Purpose |
 |---|---|
 | `scripts/ura_project.py "<PROJECT>" [--out DIR]` | Prices by size band and sale type, half-year trend, like-for-like yearly table, rents by bedroom, gross yield |
+| `scripts/wayback.py "<portal project URL>"` | Listing-count history from Wayback Machine snapshots of a portal page |
 | `scripts/ura_market.py peers "<PROJECT>"` | Resale psf by year for district peers |
 | `scripts/ura_market.py districts` | 12-month psf by district: new sale vs newer vs older resale vs freehold |
 | `scripts/ura_market.py launch-test` | How recent new launches resell now, by CCR/RCR/OCR |

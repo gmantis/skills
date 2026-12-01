@@ -28,6 +28,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
     ap.add_argument("--out")
+    ap.add_argument("--units", type=int, help="total units in the project, for turnover %%")
+    ap.add_argument("--listings", type=int, help="current sale listings (portal count), for months of supply")
     a = ap.parse_args()
     q = a.name.upper()
     projs = [p for p in U.all_transactions() if q in p["project"].upper()]
@@ -76,6 +78,20 @@ def main():
             print(f"  {b}: " + "  ".join(cells))
     print("Latest 8:", "; ".join(f"{U.idx_label(r['idx'])} {round(r['sqft'])}sqft ${r['price']:,.0f} ({round(r['psf']):,} psf, {U.SALE_TYPE[r['sale']]})"
                                 for r in sorted(R, key=lambda r: -r["idx"])[:8]))
+
+    print("\nLiquidity (resales and sub-sales; new sales excluded):")
+    sec = [r for r in R if r["sale"] in ("2", "3")]
+    by_year = Counter(r["year"] for r in sec)
+    print("  deals by year: " + "  ".join(f"{y}:{n}" + (f" ({n / a.units:.1%} of units)" if a.units else "") for y, n in sorted(by_year.items()))
+          + f"  [{U.idx_label(min(r['idx'] for r in R))[:4]} and {U.idx_label(latest)[:4]} are partial years]")
+    print("  deals by size band: " + ", ".join(f"{b}: {n}" for b, n in sorted(Counter(U.size_band(r['sqft']) for r in sec).items())))
+    print("  most traded floor bands: " + ", ".join(f"{f}: {n}" for f, n in Counter(r['floor'] for r in sec).most_common(5)))
+    s12n = len([r for r in sec if r["idx"] > latest - 12])
+    if a.listings:
+        pace = s12n / 12
+        print(f"  months of supply: {a.listings} listings / {pace:.1f} deals a month (last 12 months) = "
+              f"{a.listings / pace:.0f} months" if pace else "  months of supply: no deals in 12 months")
+        print("  (portal listings may count one unit several times; treat as an upper bound)")
 
     rent = U.rental_records(lambda p: p == name)
     if rent:
