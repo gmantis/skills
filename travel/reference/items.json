@@ -1,0 +1,293 @@
+{
+  "_doc": "Item library. 'base' is always included. 'tags' are optional packs a trip opts into. 'countries' are country-specific items. An item is a string or {text, note}. Sections merge by name. Household- or family-specific items (names, pets, relatives) do NOT go here: they go in a private checklist-personal.json that the builder finds by walking up from the trip folder.",
+  "base": {
+    "Documents & admission": [
+      "Passports (check 6 months validity)",
+      "VISA / e-VISA",
+      {
+        "text": "Online check-in",
+        "note": "opens 24-48h before; do it for every flight leg"
+      },
+      "Print itinerary",
+      "Business card",
+      {
+        "text": "Travel insurance bought (medical and evacuation)",
+        "note": "buy before leaving Singapore; check the trip's activities are covered (e.g. snow sports without an instructor clause); save the 24h assistance number on every phone"
+      },
+      {
+        "text": "SG Arrival Card for the return trip",
+        "note": "submit within 3 days before landing in Singapore, for each person"
+      }
+    ],
+    "Money": [
+      "Money / currency",
+      "Wallet",
+      "Youtrip card",
+      "Pen"
+    ],
+    "Tech & power": [
+      "Check power point / plug type",
+      "Roaming data / eSIM",
+      "Phone charger / USB-C cable",
+      "Powerbank",
+      "Laptop adapter",
+      "Mouse",
+      "Speaker?"
+    ],
+    "Clothes & toiletries": [
+      "Cloth",
+      "Belt",
+      "Shoes",
+      "Towel",
+      "Tooth brush",
+      "Dental floss",
+      "Shave",
+      "Nail cutter",
+      "Suncream"
+    ],
+    "Comfort & misc": [
+      "Earplug",
+      "Eye mask 眼罩",
+      "Kindle",
+      "Books",
+      "Quilt",
+      "Water bottle",
+      "Rope"
+    ],
+    "Before leaving": [
+      "Call hotel for airport pickup"
+    ],
+    "Home affairs": [
+      "Home: keys to a neighbour or carer; tell them the dates",
+      "Home: clear the fridge of perishables and take out the rubbish",
+      "Home: turn off water heater, aircon and unplug non-essential appliances",
+      "Home: lock windows and doors, set light timers",
+      "Home: bills paid and mail or parcels on hold or collected",
+      "Tell the bank and insurer about the trip (credit cards, travel insurance)"
+    ]
+  },
+  "tags": {
+    "driving": {
+      "Driving": [
+        "Driving license",
+        "IDP (International Driving Permit)",
+        "Car phone holder",
+        {
+          "text": "Rental confirmations printed or offline",
+          "note": "voucher/booking number, driver name must match the licence"
+        }
+      ]
+    },
+    "camera": {
+      "Camera & drone": [
+        "Drone",
+        "Tripod / camera stand and clicker (shutter remote)",
+        "Spare batteries and memory cards"
+      ]
+    },
+    "cold": {
+      "Cold weather": [
+        "Thermal base layers",
+        "Warm jacket and waterproof outer layer",
+        "Gloves, beanie, neck warmer",
+        "Wool socks",
+        "Hand / body warmers",
+        "Lip balm and moisturiser"
+      ]
+    },
+    "snow": {
+      "Snow sports": [
+        "Ski/snowboard gloves and goggles",
+        "Waterproof snow pants and jacket",
+        "Wrist guards and padded shorts (beginner boarders)",
+        "Helmet (or confirm rental)",
+        "Ice grips for boots"
+      ]
+    },
+    "kids": {
+      "Kids": [
+        "Kids' snacks and entertainment for flights",
+        "Kids' medication and spare clothes in hand luggage",
+        "Child car seat / booster (confirm with rental)"
+      ]
+    },
+    "beach": {
+      "Beach": [
+        "Swimwear and rash guards",
+        "Reef-safe sunscreen",
+        "Quick-dry towel",
+        "Waterproof phone pouch"
+      ]
+    },
+    "business": {
+      "Business": [
+        "Business cards and company ID",
+        "Meeting materials, laptop, presentation adapter (HDMI / USB-C)",
+        "Formal clothes and shoes; check dress code",
+        {
+          "text": "Expense receipts: keep and photograph",
+          "note": "for claims after the trip"
+        },
+        {
+          "text": "Visa type suits business activity",
+          "note": "a tourist or visa-free entry may not cover meetings or work; check before booking"
+        }
+      ]
+    },
+    "hiking": {
+      "Hiking & outdoors": [
+        "Hiking shoes or boots (broken in)",
+        "Rain jacket and daypack",
+        "Headlamp, first-aid kit, blister plasters",
+        "Offline trail maps downloaded"
+      ]
+    }
+  },
+  "countries": {
+    "japan": {
+      "Documents & admission": [
+        {
+          "text": "Visit Japan Web: register and keep the immigration and customs QR codes",
+          "note": "one per person; screenshot them, they work offline"
+        },
+        {
+          "text": "Passport and photocopy for tax-free shopping",
+          "note": "tax refund needs the passport itself"
+        }
+      ],
+      "Money": [
+        {
+          "text": "Yen cash and a coin purse",
+          "note": "many small shops, shrines and rural restaurants are cash-only; vending machines take coins"
+        },
+        {
+          "text": "IC card (Suica / Pasmo) or add one to the phone wallet",
+          "note": "trains, buses, convenience stores"
+        }
+      ],
+      "Tech & power": [
+        {
+          "text": "Plug adapter: Singapore Type G to Japan Type A (2-pin, 100V)",
+          "note": "check chargers support 100-240V; most laptop and phone chargers do"
+        }
+      ],
+      "Health": [
+        {
+          "text": "Check medicines against Japan's import rules",
+          "note": "some cold/allergy products with pseudoephedrine are banned; bring a doctor's letter for large quantities of prescription drugs"
+        }
+      ],
+      "Clothes & toiletries": [
+        {
+          "text": "Pocket tissue and small hand towel",
+          "note": "many public toilets have no paper towels or hand dryers"
+        }
+      ],
+      "Local etiquette": [
+        {
+          "text": "Small bag for your own rubbish",
+          "note": "public bins are rare"
+        },
+        {
+          "text": "Slip-on shoes and clean socks",
+          "note": "shoes come off at ryokan, temples and many restaurants"
+        },
+        "No tipping; no phone calls on trains"
+      ],
+      "Driving": [
+        {
+          "text": "IDP issued by AA Singapore (1949 Geneva convention)",
+          "note": "required in Japan; must be carried with the Singapore licence, valid 1 year"
+        },
+        {
+          "text": "ETC card requested with the rental",
+          "note": "tolls on expressways"
+        },
+        {
+          "text": "Winter tyres and chains confirmed with the rental in snow regions",
+          "note": "Hokkaido: winter tyres are standard on rentals in winter, but confirm"
+        },
+        "Drive on the left; learn to pay for fuel (full-serve vs self-serve)"
+      ]
+    },
+    "china": {
+      "Documents & admission": [
+        {
+          "text": "Check current entry rules and any online arrival form for Singapore passports",
+          "note": "visa-free stay limits and forms change; check the official NIA / embassy page just before booking and again before flying"
+        },
+        {
+          "text": "Carry passport at all times",
+          "note": "needed for hotel registration, trains, and many attractions"
+        }
+      ],
+      "Money": [
+        {
+          "text": "Set up Alipay and/or WeChat Pay and link an international card",
+          "note": "do this at home; cash is accepted less and less"
+        },
+        "Small amount of RMB cash as a fallback"
+      ],
+      "Tech & power": [
+        {
+          "text": "eSIM / roaming that routes outside the firewall, or a VPN installed before arrival",
+          "note": "Google, WhatsApp, Instagram etc. are blocked on local networks"
+        },
+        {
+          "text": "Plug adapter: Type A / C / I, 220V",
+          "note": "Singapore Type G does not fit; many hotels have universal sockets"
+        },
+        "Maps: Amap or Baidu offline; Didi for taxis; 12306 for trains",
+        "Offline translator and pinyin card for addresses"
+      ],
+      "Health": [
+        "Tissue and hand sanitiser (toilets often have no paper)",
+        "Stomach and cold medicine"
+      ]
+    },
+    "usa": {
+      "Documents & admission": [
+        {
+          "text": "ESTA approved and printed / saved",
+          "note": "Singapore passport is Visa Waiver eligible; apply well before travel and check validity (about 2 years or until passport expiry)"
+        },
+        {
+          "text": "Return or onward ticket and first-night address ready for immigration",
+          "note": "CBP asks about stay length and address"
+        },
+        {
+          "text": "Travel insurance with medical cover",
+          "note": "US healthcare costs are very high"
+        }
+      ],
+      "Money": [
+        {
+          "text": "USD cash in small notes for tips",
+          "note": "tipping is 15-20% in restaurants"
+        },
+        "Credit card with no foreign-transaction fee; tell the bank you are travelling"
+      ],
+      "Tech & power": [
+        {
+          "text": "Plug adapter: Singapore Type G to US Type A/B (120V)",
+          "note": "check chargers support 100-240V"
+        }
+      ],
+      "Driving": [
+        {
+          "text": "Singapore licence plus IDP",
+          "note": "many rental counters accept the licence alone; the IDP covers states and police that ask"
+        },
+        "Rental car insurance sorted (credit card cover vs counter)",
+        "Offline maps downloaded (national parks have no signal)"
+      ],
+      "Health": [
+        {
+          "text": "Prescription medicines in original packaging with a doctor's letter",
+          "note": "declare at customs"
+        },
+        "Do not bring fresh fruit, meat or plants (declare food)"
+      ]
+    }
+  }
+}

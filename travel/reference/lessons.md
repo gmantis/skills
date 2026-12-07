@@ -1,0 +1,12 @@
+# Lessons log
+
+Append one dated line per lesson after each trip task: what went wrong or was non-obvious, and what to do next time. When a lesson becomes a rule, move it into the relevant reference file or SKILL.md and leave a pointer here. No names, booking codes or personal details (this file is published).
+
+- 2026-12-07: Travel insurance was left until the day of departure. Shop at least a week ahead, once the risky activities are known. (insurance-sg.md)
+- 2026-12-07: Affiliate comparison sites disagreed on whether FWD covered skiing. Only trust the insurer's own policy wording.
+- 2026-12-07: An insurer's "instructor required where available" clause would have voided a self-taught snowboarder's claim. Check activity conditions, not just "covered: yes".
+- 2026-12-07: Driving without the right IDP can void insurance through the "unlawful act" exclusion. Link the IDP item to the insurance item.
+- 2026-12-07: The person who books often isn't the one running the trip files. Bookings stay `planned` until the confirmation is forwarded.
+- 2026-12-07: A first-night hotel was cancelled the day before departure; Visit Japan Web addresses and QR codes had to follow.
+- 2026-12-07: The trip pack was hand-edited and drifted from trip-details.html. Generate it with build_trip_pack.py instead.
+- 2026-12-07: Personal checklist items (names, pets, relatives) were in the shared item library. They now live in a private checklist-personal.json.

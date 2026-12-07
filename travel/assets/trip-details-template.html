@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip details</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+    --ok: #1f7a4d; --ok-bg: #e3f3ea; --plan: #8a5a00; --plan-bg: #fdf0d6;
+    --todo: #a3262a; --todo-bg: #fbe3e3; --info: #2a5ca8; --info-bg: #e2ebf8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161618; --card:#1f1f22; --ink:#ececee; --muted:#9a9aa2; --line:#33333a;
+      --ok:#6fd39d; --ok-bg:#1d3328; --plan:#f0c062; --plan-bg:#3a2f17; --todo:#f08a8d; --todo-bg:#3b1e20;
+      --info:#8fb4ee; --info-bg:#1c2738; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--ink); }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  h2 { margin: 32px 0 12px; font-size: 19px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .summary .card { margin: 0; }
+  .summary b { display: block; font-size: 22px; }
+  .summary span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .confirmed { color: var(--ok); background: var(--ok-bg); }
+  .planned { color: var(--plan); background: var(--plan-bg); }
+  .todo { color: var(--todo); background: var(--todo-bg); }
+  .info { color: var(--info); background: var(--info-bg); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .day { display: grid; grid-template-columns: 92px 1fr; gap: 12px; }
+  .day .date b { display: block; font-size: 18px; }
+  .day ul { margin: 6px 0 0; padding-left: 18px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filters button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+    padding: 4px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  .filters button.on { border-color: var(--ink); font-weight: 600; }
+  a { color: var(--info); }
+  code { font-size: 13px; }
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 10px; }
+  .map figcaption { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .map iframe { width: 100%; height: 280px; border: 1px solid var(--line); border-radius: 8px; }
+  @media print {
+    body { background: #fff; } .filters, .map iframe { display: none; } .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="meta"></p>
+  <div class="summary" id="summary"></div>
+
+  <h2>Flights</h2>
+  <div class="card" id="flights"></div>
+
+  <section id="insurance-wrap"><h2>Travel insurance</h2>
+  <div class="card" id="insurance"></div></section>
+
+  <section id="cars-wrap"><h2>Car rentals</h2>
+  <div class="card" id="cars"></div></section>
+
+  <h2>Day by day</h2>
+  <div class="filters" id="filters"></div>
+  <div id="days"></div>
+
+  <h2>Still to do</h2>
+  <div class="card" id="todo"></div>
+
+  <h2>Sources</h2>
+  <div class="card" id="sources"></div>
+
+  <h2>Change log</h2>
+  <div class="card" id="changelog"></div>
+</main>
+
+<!--
+  ============================================================
+  TRIP DATA — edit this block to refresh the page.
+  status values: "confirmed" (have a confirmation), "planned"
+  (in the plan doc, booking claimed but no confirmation seen),
+  "todo" (not booked yet), "info" (note only).
+  ============================================================
+-->
+<script id="trip-data" type="application/json">
+{
+  "title": "Country YYYY",
+  "lastUpdated": "YYYY-MM-DD",
+  "travellers": [
+    "Adult 1",
+    "Adult 2",
+    "Child 1 (age)"
+  ],
+  "plan": "City A → City B → City C",
+  "flights": {
+    "booking": "Agent order / airline PNR · total price",
+    "otherBookings": "Domestic flights: ...",
+    "status": "todo",
+    "legs": [
+      {
+        "date": "Mon 1 Jan",
+        "flight": "XX123",
+        "route": "Singapore (SIN) → City (XXX)",
+        "time": "08:00 → 14:00",
+        "status": "todo",
+        "note": "optional"
+      }
+    ],
+    "tickets": [
+      {
+        "name": "SURNAME/GIVEN",
+        "ticket": "000-0000000000"
+      }
+    ]
+  },
+  "insurance": {
+    "status": "todo",
+    "insurer": "Insurer, product and tier",
+    "policy": "policy number",
+    "period": "start – end",
+    "premium": "SGD 0",
+    "emergency": [
+      "24h assistance phone",
+      "WhatsApp"
+    ],
+    "limits": [
+      "Overseas medical: adult / child / family cap",
+      "Evacuation: ...",
+      "Post-trip medical in Singapore: ..."
+    ],
+    "conditions": [
+      "Activity conditions, e.g. snow sports on groomed, patrolled runs only",
+      "Driving: carry IDP + licence (unlawful acts are excluded)"
+    ],
+    "claims": "claims URL"
+  },
+  "cars": [
+    {
+      "name": "Rental 1 — area: car class, company via platform",
+      "pickup": "date time, place, how to get there",
+      "dropoff": "date time, place",
+      "status": "todo",
+      "recommend": "price, cover, extras, cancellation",
+      "note": "booking ref"
+    }
+  ],
+  "carNotes": [
+    "Licence / IDP rules for the driver(s)",
+    "Seasonal driving notes"
+  ],
+  "days": [
+    {
+      "date": "2026-01-01",
+      "area": "City",
+      "tag": "",
+      "plan": [
+        "Arrive",
+        "Pick up car"
+      ],
+      "stay": {
+        "status": "todo",
+        "name": "Hotel, address, booking ref / PIN, price, check-in/out, cancellation deadline"
+      },
+      "car": "optional car note",
+      "maps": [
+        {
+          "label": "Airport → hotel",
+          "stops": [
+            "Airport",
+            "Hotel address"
+          ]
+        }
+      ]
+    }
+  ],
+  "todo": [
+    "Book ..."
+  ],
+  "sources": [
+    {
+      "label": "Gmail: airline confirmation (date)"
+    },
+    {
+      "label": "Shared plan doc",
+      "link": "https://..."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "YYYY-MM-DD",
+      "text": "First version."
+    }
+  ]
+}
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('trip-data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABEL = {confirmed: 'Confirmed', planned: 'Booked (per plan)', todo: 'To book', info: 'Info'};
+const badge = s => `<span class="badge ${s}">${LABEL[s] || s}</span>`;
+const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
+
+$('title').textContent = D.title; document.title = `${D.title} — Trip details`;
+$('meta').innerHTML = `${esc(D.plan)}<br><span class="muted">Last updated ${esc(D.lastUpdated)} · ${D.travellers.map(esc).join(', ')}</span>`;
+
+const nights = D.days.filter(d => d.stay && d.stay.status !== 'info');
+const count = s => nights.filter(d => d.stay.status === s).length;
+const legsTodo = D.flights.legs.filter(l => l.status === 'todo').length;
+const daysToGo = Math.ceil((new Date(D.days[0].date) - new Date().setHours(0,0,0,0)) / 864e5);
+$('summary').innerHTML = [
+  [daysToGo > 0 ? daysToGo : '—', 'days to departure'],
+  [`${count('confirmed')} / ${nights.length}`, 'nights confirmed'],
+  [count('planned'), 'nights booked per plan doc'],
+  [count('todo'), 'nights still to book'],
+  [legsTodo, 'flight legs to book'],
+  [(D.cars || []).filter(c => c.status === 'todo').length, 'car rentals to book'],
+  [D.insurance?.status === 'confirmed' ? '✓' : '✗', 'travel insurance'],
+].map(([n, l]) => `<div class="card"><b>${n}</b><span>${l}</span></div>`).join('');
+
+$('flights').innerHTML = `<p class="muted" style="margin-top:0">International: ${esc(D.flights.booking)}<br>${esc(D.flights.otherBookings)}</p>
+<table><tr><th>Date</th><th>Flight</th><th>Route</th><th>Time</th><th>Status</th></tr>
+${D.flights.legs.map(l => `<tr><td>${esc(l.date)}</td><td>${esc(l.flight)}</td><td>${esc(l.route)}${l.note ? `<div class="muted">${esc(l.note)}</div>` : ''}</td><td>${esc(l.time)}</td><td>${badge(l.status)}</td></tr>`).join('')}
+</table>
+<p class="muted" style="margin-bottom:0">Tickets: ${(D.flights.tickets || []).map(t => `${esc(t.name)} ${esc(t.ticket)}`).join(' · ')}</p>`;
+
+const I = D.insurance;
+if (I) $('insurance').innerHTML = `<p style="margin-top:0">${badge(I.status)} <b>${esc(I.insurer)}</b> · policy ${esc(I.policy)} · ${esc(I.period)} · ${esc(I.premium)}</p>
+<p><b>24h emergency:</b> ${(I.emergency || []).map(esc).join(' · ')}</p>
+<ul>${[...(I.limits || []), ...(I.conditions || [])].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+${I.claims ? `<p class="muted" style="margin-bottom:0">Claims: ${esc(I.claims)}</p>` : ''}`;
+else $('insurance-wrap').remove();
+if (!D.cars?.length) $('cars-wrap').remove();
+else $('cars').innerHTML = `<table><tr><th>Rental</th><th>Pick up</th><th>Drop off</th><th>Status</th></tr>
+${D.cars.map(c => `<tr><td><b>${esc(c.name)}</b>${c.note ? `<div class="muted">${esc(c.note)}</div>` : ''}</td><td>${esc(c.pickup)}</td><td>${esc(c.dropoff)}</td><td>${badge(c.status)}</td></tr>
+${c.recommend ? `<tr><td colspan="4" style="padding-top:0"><span class="badge info">Recommended</span> ${esc(c.recommend)}</td></tr>` : ''}`).join('')}</table>
+${D.carNotes ? `<ul class="muted" style="margin-bottom:0">${D.carNotes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
+
+const q = encodeURIComponent;
+const embedUrl = st => st.length < 2 ? `https://maps.google.com/maps?q=${q(st[0])}&output=embed`
+  : `https://maps.google.com/maps?saddr=${q(st[0])}&daddr=${st.slice(1).map(q).join('+to:')}&dirflg=d&output=embed`;
+const openUrl = st => `https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${q(st[0])}&destination=${q(st.at(-1))}`
+  + (st.length > 2 ? `&waypoints=${q(st.slice(1, -1).join('|'))}` : '');
+const mapsHtml = d => d.maps?.length ? `<div class="maps">${d.maps.map(m => `<figure class="map" style="margin:0">
+  <figcaption>🗺 ${esc(m.label)} · <a href="${esc(openUrl(m.stops))}" target="_blank">Open in Google Maps</a></figcaption>
+  <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(embedUrl(m.stops))}" title="${esc(m.label)}"></iframe>
+</figure>`).join('')}</div>` : '';
+
+let filter = 'all';
+const TAGS = [...new Set(D.days.map(d => d.tag).filter(Boolean))];
+const FILTERS = [['all', 'All days'], ['todo', 'To book'], ['planned', 'Booked per plan'], ['confirmed', 'Confirmed'],
+  ...TAGS.map(t => [`tag:${t}`, `${t[0].toUpperCase()}${t.slice(1)} days`])];
+function renderDays() {
+  $('filters').innerHTML = FILTERS.map(([k, l]) => `<button class="${k === filter ? 'on' : ''}" data-f="${k}">${l}</button>`).join('');
+  const show = d => filter === 'all' || (filter.startsWith('tag:') ? d.tag === filter.slice(4) : d.stay?.status === filter);
+  $('days').innerHTML = D.days.filter(show).map(d => `
+    <div class="card day">
+      <div class="date"><b>${fmt(d.date)}</b><span class="muted">${esc(d.area)}</span></div>
+      <div>
+        <ul style="margin-top:0">${d.plan.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        <div style="margin-top:8px">🛏 ${badge(d.stay.status)} ${d.stay.link ? `<a href="${esc(d.stay.link)}" target="_blank">${esc(d.stay.name)}</a>` : esc(d.stay.name || 'Not booked')}</div>
+        ${d.car ? `<div class="muted">🚗 ${esc(d.car)}</div>` : ''}
+        ${mapsHtml(d)}
+      </div>
+    </div>`).join('') || '<p class="muted">Nothing here.</p>';
+  document.querySelectorAll('#filters button').forEach(b => b.onclick = () => { filter = b.dataset.f; renderDays(); });
+}
+renderDays();
+
+$('todo').innerHTML = `<ul style="margin:0">${D.todo.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+$('sources').innerHTML = `<ul style="margin:0">${D.sources.map(s => `<li>${s.link ? `<a href="${esc(s.link)}" target="_blank">${esc(s.label)}</a>` : esc(s.label)}</li>`).join('')}</ul>`;
+$('changelog').innerHTML = `<ul style="margin:0">${D.changelog.map(c => `<li><b>${esc(c.date)}</b> — ${esc(c.text)}</li>`).join('')}</ul>`;
+</script>
+</body>
+</html>
