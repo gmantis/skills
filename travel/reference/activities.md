@@ -12,3 +12,11 @@ When a trip has a skill-based activity (snowboarding, skiing, diving, surfing), 
 6. Cross-check the travel insurance: self-taught, no instructor, on-piste only. See [insurance-sg.md](insurance-sg.md).
 
 A reusable plan: [activities/snowboarding-self-taught.md](activities/snowboarding-self-taught.md).
+
+## Checking ski areas before the trip (early season)
+
+- About a week before the ski days, check every hill within about 2 h of the base, not just the planned one. Record it in a `ski-areas.md` in the trip folder: status, lifts and courses open, snow depth, ticket and rental prices, and drive time. Link it from trip-details.html (`sources` and the ski-day `todo`), and add it to the trip pack with `--append`.
+- Use the resort's own site first. In Japan, the "本日のゲレンデ" (today's slopes) box usually shows status, snow depth, and lifts and courses open, with an update time. SURF&SNOW's opening list (surfsnow.jp/open/) is good for getting an overview, but some rows are out of date ("シーズン終了", "season ended", carried over from last season). SnowJapan's resort URLs returned 404 when fetched.
+- In early season, a resort can be "open" with only the summit runs. Then you ride the gondola up **and down**, and the last gondola down sets the end of the day. Check this before sending beginners there.
+- Small municipal hills close for good. Check that a hill still operates before recommending it.
+- Watch for early-season ticket discounts at the big resorts. They can make a far, fully open resort cheaper than a near, part-open one.

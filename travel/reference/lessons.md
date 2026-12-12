@@ -10,3 +10,4 @@ Append one dated line per lesson after each trip task: what went wrong or was no
 - 2026-12-07: A first-night hotel was cancelled the day before departure; Visit Japan Web addresses and QR codes had to follow.
 - 2026-12-07: The trip pack was hand-edited and drifted from trip-details.html. Generate it with build_trip_pack.py instead.
 - 2026-12-07: Personal checklist items (names, pets, relatives) were in the shared item library. They now live in a private checklist-personal.json.
+- 2026-12-12: Early-season ski areas: the planned resort opened with only the summit runs (gondola up and down), and a nearby municipal hill had closed for good. Check every hill near the base about a week out, and record it in ski-areas.md.
