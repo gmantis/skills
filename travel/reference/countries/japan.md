@@ -39,3 +39,8 @@ Learned on a December family trip (Tokyo, Fuji, Yokohama, Hokkaido; self-drive; 
 - Resorts have beginner zones and moving carpets. Stay on groomed runs (圧雪); off-piste and out-of-bounds are excluded by every travel insurer.
 - Rent helmet and wrist guards. Mid-December is early season in Hokkaido; check the snow base before committing many ski days.
 - A self-taught beginner plan: see [../activities.md](../activities.md).
+
+### Rental-car accidents
+- Call the police (110) at the scene for any accident, even a solo scrape. Without a police record, the store's CDW and NOC cover, and most add-on insurance, can be refused.
+- Tell the rental store straight away. At return they fill in an accident report and charge the excess (免責料, often ¥50,000–100,000 + tax) and the NOC (ノンオペレーションチャージ, ¥20,000 if drivable, ¥50,000 if not).
+- With platform cover such as Klook Protect, "¥0 excess" means you pay the store first and then claim the money back. Keep the itemised receipt, the accident report, the card slip, the rental agreement and photos, and claim within the deadline (about 30 days).
