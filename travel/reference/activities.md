@@ -15,6 +15,9 @@ A reusable plan: [activities/snowboarding-self-taught.md](activities/snowboardin
 
 ## Checking ski areas before the trip (early season)
 
+In this workspace, use the project skill `ski-status` (.claude/skills/ski-status) for the full check: official status, beginner terrain, wind forecast script, roads and output format. The notes below are the short version.
+
+
 - About a week before the ski days, check every hill within about 2 h of the base, not just the planned one. Record it in a `ski-areas.md` in the trip folder: status, lifts and courses open, snow depth, ticket and rental prices, and drive time. Link it from trip-details.html (`sources` and the ski-day `todo`), and add it to the trip pack with `--append`.
 - Use the resort's own site first. In Japan, the "本日のゲレンデ" (today's slopes) box usually shows status, snow depth, and lifts and courses open, with an update time. SURF&SNOW's opening list (surfsnow.jp/open/) is good for getting an overview, but some rows are out of date ("シーズン終了", "season ended", carried over from last season). SnowJapan's resort URLs returned 404 when fetched.
 - In early season, a resort can be "open" with only the summit runs. Then you ride the gondola up **and down**, and the last gondola down sets the end of the day. Check this before sending beginners there.
