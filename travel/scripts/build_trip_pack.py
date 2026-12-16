@@ -33,6 +33,12 @@ def render(d):
         out.append(f"Plan: {d['plan']}")
     out.append("")
 
+    if d.get("contacts"):
+        out += ["## Emergency and key contacts"]
+        for c in d["contacts"]:
+            out.append(f"- **{c['label']}:** {c['value']}")
+        out.append("")
+
     f = d.get("flights")
     if f:
         out += ["## Flights", f.get("booking", ""), ""]

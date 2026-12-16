@@ -34,6 +34,7 @@ Never mark `confirmed` on someone's word. Ask for the confirmation to be forward
 | `lastUpdated` | `YYYY-MM-DD` | bump on every edit |
 | `travellers` | string[] | display names; mark children "(child)" if it matters for fares or insurance |
 | `plan` | string | one-line route |
+| `contacts` | {label, value}[], optional | emergency numbers and the phones you need on the road (police/ambulance, roadside assistance, ski patrol, hosts, car rental store, insurer). Printed first in the trip pack |
 | `flights` | object | `booking` (agent order, PNR, total), `otherBookings`, `legs[]` (`date`, `flight`, `route`, `time` as local wall-clock "01:25 → 05:20", `status`, `note`), `tickets[]` (`name`, `ticket`) |
 | `insurance` | object, optional | `status`, `insurer`, `policy`, `period`, `premium`, `emergency[]`, `limits[]`, `conditions[]`, `claims`. Rendered as its own section and in the trip pack |
 | `cars` | object[], optional | `name`, `pickup`, `dropoff`, `status`, `recommend` (price, cover, extras, cancellation), `note` (booking ref) |
