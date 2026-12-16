@@ -140,6 +140,8 @@ Expect to be sore today. Work in 60–90 minute blocks with breaks.
 - Look uphill before you start moving.
 - Leash or lay your board **bindings-down** when you take it off, so it can't slide away.
 
+**If you're ahead of schedule:** with a free practice area (snow escalator) next to a short beginner chair, one adult first-timer, self-taught, reached a falling leaf on both edges and started linking J-turns on day 1, about two days ahead of this plan. If that happens, warm up next day with a falling leaf on both edges, then go straight to garlands and Day 4. Still don't skip the side-slip, and expect lots of falls while linking.
+
 **If you fall behind schedule:** that's normal. Day 2 and Day 3 are the ones you can't skip. If you only reach Day 4 by the last day, you've still learned to snowboard.
 
 **Japan tip:** many resorts (e.g. in Niseko, Hakuba, Nozawa) have dedicated beginner zones and moving carpets. Powder is softer to fall on, but deep snow makes flat sections and getting back up harder. Stay on groomed runs (圧雪 / "piste") all five days.

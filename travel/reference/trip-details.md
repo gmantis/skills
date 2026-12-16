@@ -50,3 +50,9 @@ Everything you need at the door, in one line: property name, address, booking re
 ## Overlaps and gaps
 
 Look for nights with two stays (an old booking that was never cancelled) or none. Put a ⚠️ line in both the day and `todo`. Free-cancellation deadlines are money: list the nearest ones in `todo`.
+
+## Changes during the trip
+
+- **Extending a stay** is usually a new booking (non-refundable rates can't change dates). Check the night on the property page itself, because a search card can say "unavailable" while the property page shows the night open. Keep the new night `planned` until its confirmation is seen; it often goes to whoever booked it, so ask them to forward it.
+- When a stay moves, **rewrite the days on either side**. Change the next morning's drive (route, distance, departure time from the wind forecast), drop plans that no longer fit, and note any paid stay that now sits empty.
+- **Log what happened** as a "DONE <date>: …" line at the top of that day's `plan` (checked in, rental collected, skills reached), so the trip pack shows progress.

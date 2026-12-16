@@ -33,3 +33,12 @@ Then update trip-details.html (status `confirmed`), add a `sources` entry ("Gmai
 ## Sites that block automation
 
 Klook blocks automated browsers when loaded directly. It worked in a persistent Playwright Edge session (`playwright-cli -s=edge`) after the user opened Klook and signed in themselves. Don't try to log in for the user.
+
+## Paying in the browser
+
+When the user asks Claude to buy something (lift tickets, an extra night), Claude fills in the cart in a visible Playwright window and stops at payment:
+- **The user types card numbers and security codes.** Claude never enters them.
+- **If the site is already logged in, no password is needed.** If the user pastes a password, don't use or store it, and suggest changing it.
+- Before the user pays, read back the product name, quantities and total from the confirmation page.
+- **Asoview saves a new card even when payment fails.** To retry, restart checkout from the ticket page and select the saved card; it then only needs its security code. If the same card fails twice, the bank may be blocking a foreign online payment. Check the bank app, use another card, or buy at the counter.
+- Afterwards, confirm on the completion page (or the confirmation email) and record the order ID in the trip's JSON.
