@@ -106,6 +106,8 @@ Expect to be sore today. Work in 60–90 minute blocks with breaks.
 ⚠️ **Common problems:**
 - **You catch an edge and slam down.** You tipped onto the new edge before the board was flat and pointing down the hill. Wait for it to flatten.
 - **The board won't turn and you speed off.** Your weight was on your back foot. Commit to your front foot. It feels backwards, but leaning back is what makes you go faster.
+- **Toe → heel is harder than heel → toe, and you fall backwards.** This is common. Rolling onto the heels too early makes the edge bite and throws you onto your bum, and leaning back as the board speeds up makes it worse. Drill: toe-edge garland, let the board run flat downhill while counting "flat… two… three", then lift the toes *gradually* (2–3 seconds, like sitting into a tall chair) with the front knee bent. Open the front shoulder and hand towards the finish.
+- **The toe edge is exhausting.** You're probably standing on tiptoe. Bend the ankles and knees and press the shins into the boot tongues, chest up, no bending at the waist. Tighten the ankle straps and give the highbacks some forward lean.
 - **You're scared of the moment the board points downhill.** Find a gentler slope. Speed control comes from finishing each turn across the hill, not from braking.
 
 ✅ **You're ready for Day 5 when** you can link 3–4 turns in a row on the beginner slope, even if you stop between them.
