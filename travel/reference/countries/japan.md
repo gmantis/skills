@@ -44,3 +44,10 @@ Learned on a December family trip (Tokyo, Fuji, Yokohama, Hokkaido; self-drive; 
 - Call the police (110) at the scene for any accident, even a solo scrape. Without a police record, the store's CDW and NOC cover, and most add-on insurance, can be refused.
 - Tell the rental store straight away. At return they fill in an accident report and charge the excess (免責料, often ¥50,000–100,000 + tax) and the NOC (ノンオペレーションチャージ, ¥20,000 if drivable, ¥50,000 if not).
 - With platform cover such as Klook Protect, "¥0 excess" means you pay the store first and then claim the money back. Keep the itemised receipt, the accident report, the card slip, the rental agreement and photos, and claim within the deadline (about 30 days).
+
+## Earthquakes
+
+- Check JMA (https://www.data.jma.go.jp/multi/quake/index.html?lang=en) and NHK for the facts. Early English news reports can disagree with each other: one cited a "tsunami threat" from a US system while JMA said there was none. JMA's numbers win.
+- Shaking intensity (shindo) uses a 0–7 scale. Upper 5 (5強) and above can damage buildings. Shaking falls off quickly with distance; 200 km inland from an offshore M7 you feel a long sway.
+- After a large quake off Hokkaido or Sanriku, JMA can issue the 北海道・三陸沖後発地震注意情報 (subsequent-quake advisory) for about a week. It is not an evacuation order and trips go on. Add one to-do to the trip: the JNTO "Safety tips" app or NHK World for English alerts; keep the car's tank at least half full (it is the heater in winter); every night put shoes, a torch, warm layers, passports and a power bank by the bed; avoid the affected coast; check road closures and the flight app before travel days.
+- During shaking: take cover under a table and stay inside until it stops, then turn off heaters and stoves. On a chairlift, stay seated and wait for the staff.
