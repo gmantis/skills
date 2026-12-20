@@ -40,7 +40,7 @@ Shop and record it: [reference/insurance-sg.md](reference/insurance-sg.md). Rank
 **Done when** the user has one recommendation with a ruled-out list, or the purchased policy, its 24 h assistance number and its conditions are in trip-details and the trip pack.
 
 ### 4. Entry, driving and country rules
-Read `reference/countries/<country>.md` if it exists ([japan](reference/countries/japan.md)). For a new country, check official sources for: visa or e-arrival for the travellers' passport, the driving permit their licence needs, plugs, cash vs card, and medicine import rules. Write what you learn into a new `reference/countries/<country>.md`.
+Read `reference/countries/<country>.md` if it exists ([japan](reference/countries/japan.md), [egypt](reference/countries/egypt.md)). For a new country, check official sources for: visa or e-arrival for the travellers' passport, the driving permit their licence needs, plugs, cash vs card, and medicine import rules. Write what you learn into a new `reference/countries/<country>.md`.
 **Done when** each entry form is done per traveller with QR codes saved offline, and each driver holds the permit the country requires.
 
 ### 5. Packing checklist
