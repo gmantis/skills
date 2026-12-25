@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} spending</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#191919;--muted:#666;--line:#e4e2dc;--bar:#257de0;--wash:#e9f1fb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--bar:#338ced;--wash:#1b2a3c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0;font-size:28px}h2{margin:0 0 4px;font-size:18px}h3{margin:16px 0 4px;font-size:15px}
+.muted{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.tiles .card{margin:0}.tiles b{display:block;font-size:24px;font-weight:600}
+.row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;width:100%;padding:5px 6px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row:hover,.row[aria-pressed=true]{background:var(--wash)}.row[aria-pressed=true]{font-weight:600}
+.track{display:flex;align-items:center;gap:8px;padding-right:84px}
+.bar{height:18px;min-width:2px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.days{display:flex;align-items:flex-end;gap:6px;min-width:640px;height:210px;margin-top:12px}
+.day{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;color:inherit;font:inherit;font-size:12px;padding:0;cursor:pointer;border-radius:6px}
+.day:hover,.day[aria-pressed=true]{background:var(--wash)}
+.day i{display:block;width:24px;max-width:80%;background:var(--bar);border-radius:4px 4px 0 0}
+.day span{border-top:1px solid var(--line);width:calc(100% + 6px);text-align:center;color:var(--muted);padding-top:4px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+select,input,.btn{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.btn{cursor:pointer}input{flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{white-space:nowrap;position:sticky;top:0;background:var(--card)}th button{all:unset;cursor:pointer;font-weight:600;color:var(--muted);font-size:13px}
+th button:focus-visible{outline:2px solid var(--bar)}
+td.r,th.r{text-align:right}td.d{white-space:nowrap}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 7px;font-size:12px;color:var(--muted);white-space:nowrap}
+tfoot td{font-weight:600;border-bottom:0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:6px 9px;border-radius:6px;font-size:13px;max-width:280px;white-space:pre-line;z-index:9}
+.prose ul{padding-left:20px;margin:6px 0}.prose li{margin:4px 0}a{color:var(--bar)}
+@media (max-width:600px){.row{grid-template-columns:104px 1fr;gap:8px}.hide{display:none}main{padding:16px 10px 40px}}
+@media print{.filters,#tip{display:none}body{background:#fff}.card{break-inside:avoid}#ledger{break-inside:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>{{TITLE}} spending</h1>
+<div class="muted" id="sub"></div>
+<div class="tiles" id="tiles"></div>
+<section class="card"><h2>Where the money went</h2><div class="muted">Net of refunds still expected. Select a category to filter the list below.</div><div id="cats"></div></section>
+<section class="card"><h2>When it was spent</h2><div class="muted">Net per day. Large bookings sit on one day, either the payment day or the first night. Select a day to filter the list below.</div><div class="scroll"><div class="days" id="days"></div></div></section>
+<section class="card" id="ledger"><h2>Every charge</h2>
+<div class="filters">
+<select id="fc" aria-label="Category"></select><select id="fp" aria-label="Paid by"></select><select id="fd" aria-label="Day"></select>
+<input id="fq" type="search" placeholder="Search items and notes" aria-label="Search"><button class="btn" id="reset">Clear</button></div>
+<div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody><tfoot id="foot"></tfoot></table></div></section>
+{{SECTIONS}}
+</main>
+<div id="tip" hidden></div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const f2=n=>n.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2}),f0=n=>Math.round(n).toLocaleString('en');
+const net=r=>r.v-r.ref,sum=(a,f)=>a.reduce((t,r)=>t+f(r),0),M=n=>D.symbol+f0(n);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const dfmt=(s,o)=>new Date(s+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o}),short=s=>dfmt(s,{day:'numeric',month:'short'});
+const bucket=r=>r.date<D.start?'before':r.date>D.end?'after':r.date;
+const N=sum(D.rows,net),P=sum(D.rows,r=>r.v),R=sum(D.rows,r=>r.ref),E=sum(D.rows.filter(r=>r.est),r=>r.v);
+const days=[];for(let t=Date.parse(D.start);t<=Date.parse(D.end);t+=864e5)days.push(new Date(t).toISOString().slice(0,10));
+$('sub').textContent=`${short(D.start)} to ${dfmt(D.end,{day:'numeric',month:'short',year:'numeric'})}, ${days.length} days, ${D.travellers} travellers. ${D.rows.length} charges.`;
+for(const [l,v,n] of [['Net cost',N,R?'after the expected refund':''],['Paid so far',P,''],...(R?[['Refund expected',R,'not received yet']]:[]),['Net per person',N/D.travellers,`${M(N/D.travellers/days.length)} per day`]]){
+  const c=el('div','card');c.append(el('span','muted',l),el('b','',M(v)),el('span','muted',n));$('tiles').append(c)}
+const tip=$('tip');
+function hover(e,text){const show=(x,y)=>{tip.textContent=text;tip.hidden=false;tip.style.left=Math.max(4,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(4,y-tip.offsetHeight-10)+'px'};
+  e.onpointermove=v=>show(v.clientX,v.clientY);e.onpointerleave=e.onblur=()=>tip.hidden=true;e.onfocus=()=>{const b=e.getBoundingClientRect();if(e.matches(':focus-visible'))show(b.left,b.top)}}
+const group=(k)=>{const m=new Map;for(const r of D.rows)m.set(k(r),[...(m.get(k(r))||[]),r]);return m};
+const cats=[...group(r=>r.cat)].map(([c,rs])=>({c,rs,n:sum(rs,net)})).sort((a,b)=>b.n-a.n),cm=Math.max(...cats.map(c=>c.n));
+const pick=(s,v)=>{s.value=s.value===v?'':v;draw()};
+for(const x of cats){const b=el('button','row');b.dataset.k=x.c;const t=el('span','track'),i=el('span','bar');i.style.width=Math.max(0,x.n/cm*100)+'%';
+  t.append(i,el('span','num',M(x.n)));b.append(el('span','',x.c),t);
+  const subs=new Map;for(const r of x.rs)subs.set(r.sub,(subs.get(r.sub)||0)+net(r));
+  hover(b,`${x.c}: ${D.symbol}${f2(x.n)} (${(x.n/N*100).toFixed(1)}%)`+(subs.size>1?'\n'+[...subs].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${f2(v)}`).join('\n'):''));
+  b.onclick=()=>pick($('fc'),x.c);$('cats').append(b)}
+const g=group(bucket),cols=[...(g.has('before')?[['before','Before']]:[]),...days.map(d=>[d,short(d)]),...(g.has('after')?[['after','After']]:[])];
+const val=k=>sum(g.get(k)||[],net),dm=Math.max(...cols.map(c=>val(c[0])));
+for(const [k,l] of cols){const v=val(k),b=el('button','day');b.dataset.k=k;const i=el('i');i.style.height=Math.max(0,v/dm*150)+'px';b.append(el('em','num',f0(v)),i,el('span','',l));b.firstChild.style.fontStyle='normal';
+  const top=(g.get(k)||[]).slice().sort((a,b)=>net(b)-net(a)).slice(0,3);hover(b,`${l}: ${D.symbol}${f2(v)}`+top.map(r=>`\n${r.item} ${f2(net(r))}`).join(''));
+  b.onclick=()=>pick($('fd'),k);$('days').append(b)}
+const fill=(s,all,o)=>{s.append(new Option(all,''));for(const [v,l] of o)s.append(new Option(l,v))};
+fill($('fc'),'All categories',cats.map(c=>[c.c,c.c]));fill($('fp'),'Paid by anyone',[...new Set(D.rows.map(r=>r.payer))].map(p=>[p,p]));fill($('fd'),'All dates',cols.filter(c=>g.has(c[0])).map(([k,l])=>[k,k==='before'?'Before the trip':k==='after'?'After the trip':l]));
+let key='date',dir=1;const H=[['date','Date'],['item','Item'],['cat','Category','hide'],['payer','Paid by','hide'],['local',D.local,'r hide'],['v',D.home+' paid','r']];
+for(const [k,l,c] of H){const t=el('th',c),b=el('button','',l);b.onclick=()=>{dir=key===k?-dir:(k==='v'||k==='local')?-1:1;key=k;draw()};t.dataset.k=k;t.append(b);$('head').append(t)}
+function draw(){const c=$('fc').value,p=$('fp').value,d=$('fd').value,q=$('fq').value.trim().toLowerCase();
+  const rs=D.rows.filter(r=>(!c||r.cat===c)&&(!p||r.payer===p)&&(!d||bucket(r)===d)&&(!q||(r.item+' '+r.note+' '+r.sub).toLowerCase().includes(q)));
+  rs.sort((a,b)=>{const x=a[key]??-1,y=b[key]??-1;return(x<y?-1:x>y?1:0)*dir});
+  for(const t of $('head').children)t.setAttribute('aria-sort',t.dataset.k===key?(dir>0?'ascending':'descending'):'none');
+  for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.k===c);for(const b of $('days').children)b.setAttribute('aria-pressed',b.dataset.k===d);
+  $('body').replaceChildren(...rs.map(r=>{const t=el('tr'),i=el('td','',r.item);if(r.est)i.append(' ',el('span','tag','estimated'));if(r.ref)i.append(' ',el('span','tag','refund expected'));if(r.note)i.append(el('div','muted',r.note));
+    t.append(el('td','d num',short(r.date)),i,el('td','hide',r.sub&&r.sub!==r.cat?`${r.cat}: ${r.sub}`:r.cat),el('td','hide',r.payer),el('td','r num hide',r.local==null?'':f0(r.local)),el('td','r num',f2(r.v)));return t}));
+  const v=sum(rs,r=>r.v),x=sum(rs,r=>r.ref),mk=(l,n)=>{const t=el('tr');t.append(el('td'),el('td','',l),el('td','hide'),el('td','hide'),el('td','hide'),el('td','r num',f2(n)));return t};
+  $('foot').replaceChildren(mk(`${rs.length} charges, paid`,v),...(x?[mk('Refund expected',-x),mk('Net',v-x)]:[]))}
+for(const i of ['fc','fp','fd'])$(i).onchange=draw;$('fq').oninput=draw;$('reset').onclick=()=>{for(const i of ['fc','fp','fd','fq'])$(i).value='';draw()};
+$('ledger').append(el('div','muted',`"Estimated" rows (${M(E)} in total) had no ${D.home} amount recorded and use ${D.rate} ${D.home} per ${D.local}.`));draw();
+</script>
+</body>
+</html>

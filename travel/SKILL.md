@@ -1,6 +1,6 @@
 ---
 name: travel
-description: Plan and run a trip from a travel folder. Use to set up a trip folder, gather bookings from Gmail, keep trip-details.html current, shop for travel insurance, handle entry forms and car rental, build a packing checklist, map the itinerary, or produce the offline trip pack before departure.
+description: Plan and run a trip from a travel folder. Use to set up a trip folder, gather bookings from Gmail, keep trip-details.html current, shop for travel insurance, handle entry forms and car rental, build a packing checklist, map the itinerary, produce the offline trip pack before departure, or work out what a trip cost (spending ledger, category breakdown, expenses page).
 ---
 
 # travel
@@ -21,6 +21,7 @@ travel/
     checklist.json -> checklist.html
     itinerary json -> trip-map.html
     documents/trip-pack.md  offline copy, generated
+    expenses/               expenses.csv + expenses.json -> expenses.html, spending.xlsx, summary.md
 ```
 
 ## Workflows
@@ -67,6 +68,13 @@ Regenerate it after any JSON change. To add to it, change the JSON or an appende
 
 ### 8. Activity plans
 For skill-based activities (snowboarding, diving), build a day-by-day progression: [reference/activities.md](reference/activities.md).
+
+### 9. Trip expenses
+Turn card screenshots, statements and booking emails into one ledger, then a cost breakdown: [reference/expenses.md](reference/expenses.md).
+```bash
+python -I <skill>/scripts/build_expenses.py <trip>/expenses
+```
+**Done when** each statement's row count and totals match the ledger, every booking in trip-details has a charge or is listed as missing, and the user has the net cost, the expected refunds and the open questions.
 
 ## Keep building this skill
 
