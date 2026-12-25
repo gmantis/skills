@@ -37,4 +37,12 @@ One ledger per trip, `expenses/expenses.csv`, is the source of truth. Never edit
 
 Give the net cost, the amount paid so far, expected refunds, cost per person and the category table. Say how much is estimated and list what is missing. Keep open items in `expenses/notes.md`. An optional `cost-review.md` can say what was avoidable; show both through `sections` in `expenses.json`.
 
+## 5. Compare two trips
+
+`python -I <skill>/scripts/compare_trips.py <travel>/comparisons/<a>-vs-<b>.json` overlays two ledgers on one page (categories, and day 1, 2, 3... of each trip), as whole-trip or per-person-per-day amounts. The spec fields are at the top of the script. Rebuild it after either ledger changes.
+
+- Read the per-day view when the trips differ in length.
+- Mark incomplete categories as `partial`, so a missing statement doesn't look like a cheap trip.
+- Prepaid tickets are dated by payment. Give their day of use in `dates`.
+
 The ledger is private: it stays in the trip folder and is never copied into the skill.

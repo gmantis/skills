@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#191919;--muted:#666;--line:#e4e2dc;--s0:#257de0;--s1:#f47230;--wash:#f0efeb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--s0:#338ced;--s1:#e76624;--wash:#242424}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 64px}h1{margin:0;font-size:28px}h2{margin:0 0 2px;font-size:18px}
+.muted{color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.bar2{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:16px}.bar2 label{cursor:pointer}
+.key{display:inline-flex;align-items:center;gap:6px}.key i{width:12px;height:12px;border-radius:3px}
+.a{background:var(--s0)}.b{background:var(--s1)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:6px;border-radius:6px}
+.cat:hover,.cat:focus-visible,.d:hover,.d:focus-visible{background:var(--wash);outline:none}
+.t{display:flex;align-items:center;gap:8px;padding-right:90px;height:16px}.t+.t{margin-top:2px}.t i{height:14px;border-radius:0 4px 4px 0;flex:none}.t span{font-size:13px}
+.scroll{overflow-x:auto}.plot{position:relative;min-width:680px;margin:14px 0 0 48px;height:220px}
+.g{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.g span{position:absolute;right:100%;top:-10px;padding-right:8px;font-size:12px;color:var(--muted);white-space:nowrap}
+.ds{position:absolute;inset:0;display:flex}.d{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-radius:4px;position:relative}.d i{width:36%;max-width:16px;border-radius:4px 4px 0 0}
+.d em{position:absolute;top:100%;font-style:normal;font-size:12px;color:var(--muted);padding-top:4px}.axis{margin:26px 0 0 48px;min-width:680px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:13px}tfoot td{font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:7px 10px;border-radius:6px;font-size:13px;max-width:330px;white-space:pre-line;z-index:9}
+@media (max-width:600px){.cat{grid-template-columns:104px 1fr}}
+</style></head><body><main>
+<h1>{{TITLE}}</h1><div class="muted">{{NOTE}}</div>
+<div class="bar2" id="ctl"><label><input type="radio" name="m" value="0" checked> Whole trip</label><label><input type="radio" name="m" value="1"> Per person per day</label></div>
+<section class="card"><h2>Total</h2><div id="tot"></div></section>
+<section class="card"><h2>By category</h2><div class="muted" id="pn"></div><div id="cats"></div></section>
+<section class="card"><h2>By day of the trip</h2><div class="muted" id="dn"></div><div class="scroll"><div class="plot" id="plot"></div><div class="axis muted">Day of the trip</div></div></section>
+<section class="card"><h2>Figures</h2><div class="scroll"><table id="tb"></table></div></section>
+</main><div id="tip" hidden></div><script type="application/json" id="data">{{DATA}}</script><script>
+const T=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),S=T[0].symbol;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const f=(n,d=0)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d}),K=['a','b'];
+const tot=T.map(t=>Object.values(t.cats).reduce((x,y)=>x+y,0)),names=[...new Set(T.flatMap(t=>Object.keys(t.cats)))].sort((x,y)=>Math.max(...T.map(t=>t.cats[y]||0))-Math.max(...T.map(t=>t.cats[x]||0)));
+const tip=$('tip');function hover(e,text){e.tabIndex=0;const s=(x,y)=>{tip.textContent=text;tip.hidden=false;tip.style.left=Math.max(4,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(4,y-tip.offsetHeight-10)+'px'};
+ e.onpointermove=v=>s(v.clientX,v.clientY);e.onpointerleave=e.onblur=()=>tip.hidden=true;e.onfocus=()=>{const b=e.getBoundingClientRect();if(e.matches(':focus-visible'))s(b.left,b.top)}}
+T.forEach((t,i)=>{const k=el('span','key');k.append(el('i',K[i]),el('span','',`${t.name} (${t.n} days, ${t.people} people)`));$('ctl').append(k)});
+$('pn').textContent=T.filter(t=>t.partial.length).map(t=>`* Incomplete for ${t.name}: ${t.partial.join(', ')}.`).join(' ');
+const dayLabel=(t,i)=>new Date(Date.parse(t.start)+i*864e5).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
+function draw(){const m=+document.querySelector('[name=m]:checked').value,q=T.map(t=>m?t.people*t.n:1),r=T.map(t=>m?t.people:1),dp=0;
+ const row=(name,vals,max,star)=>{const c=el('div','cat'),w=el('div');c.append(el('span','',name+(star?' *':'')),w);
+  vals.forEach((v,i)=>{const t=el('div','t'),b=el('i',K[i]);b.style.width=Math.max(0,v/max*100)+'%';t.append(b,el('span','num',v?S+f(v,m&&v<10?1:0):'none recorded'));w.append(t)});
+  hover(c,name+vals.map((v,i)=>`\n${T[i].name}: ${S}${f(v,2)}`).join(''));return c};
+ const tv=tot.map((v,i)=>v/q[i]);$('tot').replaceChildren(row(m?'Per person per day':'Whole trip',tv,Math.max(...tv)));
+ const cv=names.map(n=>T.map((t,i)=>(t.cats[n]||0)/q[i])),cm=Math.max(...cv.flat());
+ $('cats').replaceChildren(...names.map((n,j)=>row(n,cv[j],cm,T.some(t=>t.partial.includes(n)))));
+ $('dn').textContent=(m?'Per person. ':'All travellers. ')+'Food, activities, ski, local transport, petrol, tolls, shopping and cash. Flights, stays, insurance and car hire are left out.';
+ const N=Math.max(...T.map(t=>t.n)),mx=Math.max(...T.flatMap((t,i)=>t.days.map(d=>d.v/r[i]))),st=[10,20,25,50,100,200,250,500,1000].find(s=>mx/s<=5)||2000,top=Math.ceil(mx/st)*st,P=$('plot');P.replaceChildren();
+ for(let v=0;v<=top;v+=st){const g=el('div','g');g.style.bottom=v/top*100+'%';g.append(el('span','num',S+f(v)));P.append(g)}
+ const ds=el('div','ds');for(let i=0;i<N;i++){const d=el('div','d');let tx=`Day ${i+1}`;T.forEach((t,j)=>{const x=t.days[i];if(!x)return;const b=el('i',K[j]);b.style.height=Math.max(0,x.v/r[j]/top*100)+'%';d.append(b);
+   tx+=`\n${t.name}, ${dayLabel(t,i)}: ${S}${f(x.v/r[j],2)}`+x.items.map(a=>`\n   ${a[0]} ${f(a[1]/r[j],2)}`).join('')});d.append(el('em','num',i+1));hover(d,tx);ds.append(d)}P.append(ds);
+ const h=el('tr');h.append(...['Category',...T.map(t=>`${t.name} (${S})`),`Difference (${S})`].map(x=>el('th','',x)));
+ const tr=(n,v)=>{const x=el('tr');x.append(el('td','',n),...v.map(y=>el('td','num',f(y,2))),el('td','num',(v[0]>v[1]?'+':'')+f(v[0]-v[1],2)));return x};
+ const a=el('thead'),b=el('tbody'),c=el('tfoot');a.append(h);b.append(...names.map((n,j)=>tr(n,cv[j])));c.append(tr('Total',tv));$('tb').replaceChildren(a,b,c)}
+for(const x of document.querySelectorAll('[name=m]'))x.onchange=draw;draw();
+</script></body></html>
