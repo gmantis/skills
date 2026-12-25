@@ -44,7 +44,7 @@ function draw(){const m=+document.querySelector('[name=m]:checked').value,q=T.ma
  const tv=tot.map((v,i)=>v/q[i]);$('tot').replaceChildren(row(m?'Per person per day':'Whole trip',tv,Math.max(...tv)));
  const cv=names.map(n=>T.map((t,i)=>(t.cats[n]||0)/q[i])),cm=Math.max(...cv.flat());
  $('cats').replaceChildren(...names.map((n,j)=>row(n,cv[j],cm,T.some(t=>t.partial.includes(n)))));
- $('dn').textContent=(m?'Per person. ':'All travellers. ')+'Food, activities, ski, local transport, petrol, tolls, shopping and cash. Flights, stays, insurance and car hire are left out.';
+ $('dn').textContent=(m?'Per person. ':'All travellers. ')+'Food, activities, ski, local transport, petrol, tolls, parking, shopping and cash. Flights, stays, insurance and car hire are left out.';
  const N=Math.max(...T.map(t=>t.n)),mx=Math.max(...T.flatMap((t,i)=>t.days.map(d=>d.v/r[i]))),st=[10,20,25,50,100,200,250,500,1000].find(s=>mx/s<=5)||2000,top=Math.ceil(mx/st)*st,P=$('plot');P.replaceChildren();
  for(let v=0;v<=top;v+=st){const g=el('div','g');g.style.bottom=v/top*100+'%';g.append(el('span','num',S+f(v)));P.append(g)}
  const ds=el('div','ds');for(let i=0;i<N;i++){const d=el('div','d');let tx=`Day ${i+1}`;T.forEach((t,j)=>{const x=t.days[i];if(!x)return;const b=el('i',K[j]);b.style.height=Math.max(0,x.v/r[j]/top*100)+'%';d.append(b);
