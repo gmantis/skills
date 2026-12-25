@@ -5,6 +5,7 @@ One ledger per trip, `expenses/expenses.csv`, is the source of truth. Never edit
 ## 1. Collect
 
 - **Card records** from every traveller, covering booking time (often months ahead) to a few days after the return, because some charges post late.
+- **Check whose card it is and which dates it covers** before reading rows: compare it with earlier statements (a recurring subscription identifies the card) and look at both the first and last date. A screenshot can be from another trip, or start before the return date and miss late charges.
 - **Check the image width first.** A chat app can shrink a long screenshot until it can't be read. Ask for the original file rather than guess at digits.
 - Slice a long screenshot into overlapping tiles about 1.3 to 1.8 times as tall as they are wide, and read each one.
 - **Booking emails** for flights, stays, car, insurance, lift tickets and airport rides ([bookings-from-gmail.md](bookings-from-gmail.md)).
@@ -18,6 +19,7 @@ One ledger per trip, `expenses/expenses.csv`, is the source of truth. Never edit
 - Split a charge that mixes categories, or refundable and non-refundable parts.
 - Expected refunds go in the `refundable_` column. The row keeps the full amount paid. When the refund arrives, reduce the paid amount and clear the column.
 - **No home-currency amount?** The charge was paid from foreign currency already in the wallet, often left by a reversed charge. If the leftover amounts tie out, use what that currency cost. Otherwise leave the column empty and the script estimates it.
+- **No price in the airline's email?** Open the e-ticket PDFs: the fare plus the itemised taxes gives the price per traveller. After a reissue the total reads NOADC and the taxes are marked PD (already paid), but they still add up to the original price.
 - For a third currency (a transit airport), enter only the home amount and put the original in the note.
 - Count a cash withdrawal once: either the withdrawal or what it bought.
 - Suggested categories: Flights, Stays, Car, Food, Activities, Shopping, Insurance, Local transport, Cash, plus one for the trip's main activity.
@@ -27,6 +29,7 @@ One ledger per trip, `expenses/expenses.csv`, is the source of truth. Never edit
 
 1. Type each screenshot's amounts again, separately from the ledger, and compare the sums with the per-statement totals the script prints.
 2. Go through trip-details night by night and leg by leg. Anything booked but not charged was paid another way or missed.
+   For an old trip with no trip-details, use the itinerary document or travel diary in Drive. The live version may be newer than the local copy, and may record what was actually visited.
 3. Look for the same item from two sources (an email and a card).
 4. Open the page and the workbook. Both must show the same net total.
 
